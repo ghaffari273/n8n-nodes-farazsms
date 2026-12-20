@@ -1,0 +1,46 @@
+{
+  "name": "n8n-nodes-farazsms",
+  "version": "1.0.0",
+  "description": "Official n8n community node for the Faraz SMS web service API (https://api.iranpayamak.com) using Api-Key authentication.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "farazsms",
+    "sms",
+    "otp",
+    "pattern",
+    "iran"
+  ],
+  "license": "MIT",
+  "homepage": "https://docs.farazsms.com",
+  "author": {
+    "name": "Seyyed Mahmood Ghaffari",
+    "email": "ghaffari273@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ghaffari273/n8n-nodes-farazsms.git"
+  },
+  "main": "dist/nodes/FarazSms/FarazSms.node.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-icons.js",
+    "test": "node --test test/farazsms.test.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/FarazSmsApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/FarazSms/FarazSms.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.70.0",
+    "typescript": "^5.7.2"
+  }
+}
