@@ -14,7 +14,7 @@ function makeContext(params, response) {
       getInputData: () => [{ json: {} }],
       getCredentials: async () => ({
         apiKey: 'secret-n8n-key',
-        baseUrl: 'https://api.iranpayamak.com',
+        baseUrl: 'https://api.farazsms.com',
         defaultLineNumber: '3000505',
       }),
       getNodeParameter: (name, _i, fallback) => (name in params ? params[name] : fallback),
@@ -52,7 +52,7 @@ test('sendPattern posts to /ws/v1/sms/pattern with Api-Key', async () => {
   const [out] = await node.execute.call(ctx);
   assert.equal(out.length, 1);
   assert.equal(out[0].json.status, 'success');
-  assert.equal(calls[0].url, 'https://api.iranpayamak.com/ws/v1/sms/pattern');
+  assert.equal(calls[0].url, 'https://api.farazsms.com/ws/v1/sms/pattern');
   assert.equal(calls[0].headers['Api-Key'], 'secret-n8n-key');
   assert.deepEqual(calls[0].body.attributes, { code: '482910' });
   assert.equal(calls[0].body.line_number, '3000505');
@@ -72,7 +72,7 @@ test('sendSimple posts to /ws/v1/sms/simple', async () => {
 
   const [out] = await node.execute.call(ctx);
   assert.equal(out[0].json.data.id, 202);
-  assert.equal(calls[0].url, 'https://api.iranpayamak.com/ws/v1/sms/simple');
+  assert.equal(calls[0].url, 'https://api.farazsms.com/ws/v1/sms/simple');
   assert.deepEqual(calls[0].body.recipients, ['09120000000', '09350000000']);
   assert.equal(calls[0].body.number_format, 'persian');
 });
@@ -82,7 +82,7 @@ test('getBalance and getAccessibleLines call expected endpoints', async () => {
 
   const bal = makeContext({ operation: 'getBalance' }, { status: 'success', data: { balanceAmount: 500000 } });
   const [balOut] = await node.execute.call(bal.ctx);
-  assert.equal(bal.calls[0].url, 'https://api.iranpayamak.com/ws/v1/account/balance');
+  assert.equal(bal.calls[0].url, 'https://api.farazsms.com/ws/v1/account/balance');
   assert.equal(balOut[0].json.data.balanceAmount, 500000);
 
   const lines = makeContext(
@@ -90,6 +90,6 @@ test('getBalance and getAccessibleLines call expected endpoints', async () => {
     { status: 'success', data: [{ number: '3000505' }] },
   );
   await node.execute.call(lines.ctx);
-  assert.equal(lines.calls[0].url, 'https://api.iranpayamak.com/ws/v1/lines/accessible');
+  assert.equal(lines.calls[0].url, 'https://api.farazsms.com/ws/v1/lines/accessible');
   assert.deepEqual(lines.calls[0].qs, { search: '3000', is_dedicated: '1' });
 });

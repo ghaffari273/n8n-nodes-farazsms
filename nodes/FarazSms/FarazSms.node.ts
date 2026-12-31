@@ -229,7 +229,7 @@ export class FarazSms implements INodeType {
 
 		const credentials = await this.getCredentials('farazSmsApi');
 		const apiKey = String(credentials.apiKey ?? '').trim();
-		const baseUrl = String(credentials.baseUrl || 'https://api.iranpayamak.com').replace(/\/+$/, '');
+		const baseUrl = String(credentials.baseUrl || 'https://api.farazsms.com').replace(/\/+$/, '');
 		const defaultLine = String(credentials.defaultLineNumber ?? '').trim();
 
 		if (!apiKey) {

@@ -1,7 +1,7 @@
 {
-  "name": "n8n-nodes-farazsms",
-  "version": "1.0.0",
-  "description": "Official n8n community node for the Faraz SMS web service API (https://api.iranpayamak.com) using Api-Key authentication.",
+  "name": "@farazsms/n8n-nodes-farazsms",
+  "version": "1.0.1",
+  "description": "Official n8n community node for the Faraz SMS web service API (https://api.farazsms.com) using Api-Key authentication.",
   "keywords": [
     "n8n-community-node-package",
     "n8n",

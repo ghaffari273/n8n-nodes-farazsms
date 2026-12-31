@@ -1,6 +1,6 @@
 # n8n-nodes-farazsms
 
-Official **n8n** community node for the **Faraz SMS** web service API (`https://api.iranpayamak.com`).
+Official **n8n** community node for the **Faraz SMS** web service API (`https://api.farazsms.com`).
 
 - Authenticates using the case-sensitive `Api-Key` HTTP header (no username/password).
 - Official API documentation: [https://docs.farazsms.com](https://docs.farazsms.com)

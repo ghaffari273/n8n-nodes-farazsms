@@ -26,7 +26,7 @@ export class FarazSmsApi implements ICredentialType {
 			displayName: 'Base URL',
 			name: 'baseUrl',
 			type: 'string',
-			default: 'https://api.iranpayamak.com',
+			default: 'https://api.farazsms.com',
 			required: true,
 			description: 'Official Faraz SMS web service base URL',
 		},
